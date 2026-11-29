@@ -299,7 +299,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                     // End removing locales
                     EzHybridAction(
                       label: l10n(config).ssRemoving,
-                      icon: Icons.remove_done,
+                      icon: EzIcon(config, Icons.remove_done),
                       onPressed: () => setState(() => removing = !removing),
                     ),
                   ]
@@ -308,7 +308,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       // Save all
                       EzHybridAction(
                         label: l10n(config).ssSaveAll,
-                        icon: Icons.save,
+                        icon: EzIcon(config, Icons.save),
                         onPressed: () async => await ezNoTouch(config, () async {
                           for (final ARBFile arb in files) {
                             await writeSortedJson(config, file: File(arb.path), arb: arb);
@@ -359,7 +359,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       // Start removing locales
                       EzHybridAction(
                         label: l10n(config).ssRemoveLocale,
-                        icon: Icons.group_remove_outlined,
+                        icon: EzIcon(config, Icons.group_remove_outlined),
                         onPressed: () => setState(() => removing = !removing),
                       ),
 
@@ -367,7 +367,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       if (truth != null)
                         EzHybridAction(
                           label: l10n(config).ssUndo,
-                          icon: Icons.undo,
+                          icon: EzIcon(config, Icons.undo),
                           onPressed: () => setState(() => truth = null),
                         ),
                     ],
@@ -375,7 +375,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                     // Settings
                     EzHybridAction(
                       label: config.ezL10n.gSettings,
-                      icon: Icons.settings,
+                      icon: EzIcon(config, Icons.settings),
                       onPressed: () => context.pushNamed(settingsScreenName),
                     ),
                   ],
@@ -403,7 +403,7 @@ class _AddEntryAction extends EzHybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssAddEntries,
-          icon: Icons.playlist_add_outlined,
+          icon: EzIcon(config, Icons.playlist_add_outlined),
           onPressed: () async {
             // Define (modal) build data //
 
@@ -863,7 +863,7 @@ class _RemoveEntryAction extends EzHybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssRemoveEntry,
-          icon: Icons.playlist_remove_outlined,
+          icon: EzIcon(config, Icons.playlist_remove_outlined),
           onPressed: () async {
             // Define (modal) build data //
 
@@ -1089,7 +1089,7 @@ class _AddLocaleAction extends EzHybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssAddLocale,
-          icon: Icons.group_add_outlined,
+          icon: EzIcon(config, Icons.group_add_outlined),
           onPressed: () async {
             // Define (modal) build data //
 

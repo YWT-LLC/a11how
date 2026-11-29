@@ -486,7 +486,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         actions: <EzHybridAction>[
           EzHybridAction(
             label: config.ezL10n.gSettings,
-            icon: Icons.settings,
+            icon: EzIcon(config, Icons.settings),
             onPressed: () => context.goNamed(settingsScreenName),
           ),
         ],
