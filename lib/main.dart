@@ -49,6 +49,28 @@ final List<RouteBase> routes = <RouteBase>[
   ),
 ];
 
+final GoRouter _router = GoRouter(
+  navigatorKey: ezRootNav,
+  initialLocation: homePath,
+  errorBuilder: (_, __) => const ErrorScreen(),
+  routes: <RouteBase>[
+    GoRoute(
+      path: homePath,
+      name: homeName,
+      pageBuilder: (BuildContext pbc, GoRouterState pbs) => ezPageBuilder(
+        configWatcher(pbc),
+        pbc,
+        pbs,
+        HomeScreen(
+          projectLink: pbs.uri.queryParameters['project'],
+          localeLink: pbs.uri.queryParameters['locale'],
+        ),
+      ),
+      routes: routes,
+    ),
+  ],
+);
+
 // Define the app //
 
 class A11how extends StatelessWidget {
@@ -70,27 +92,7 @@ class A11how extends StatelessWidget {
         locale: storedLocale,
         el10n: storedOUILang,
         appCache: A11howCache(storedLocale, storedLang),
-        routerConfig: GoRouter(
-          navigatorKey: ezRootNav,
-          initialLocation: homePath,
-          errorBuilder: (_, __) => const ErrorScreen(),
-          routes: <RouteBase>[
-            GoRoute(
-              path: homePath,
-              name: homeName,
-              pageBuilder: (BuildContext pbc, GoRouterState pbs) => ezPageBuilder(
-                configWatcher(pbc),
-                pbc,
-                pbs,
-                HomeScreen(
-                  projectLink: pbs.uri.queryParameters['project'],
-                  localeLink: pbs.uri.queryParameters['locale'],
-                ),
-              ),
-              routes: routes,
-            ),
-          ],
-        ),
+        routerConfig: _router,
       );
 }
 
