@@ -295,18 +295,18 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
               ]),
             ),
             actions: removing
-                ? <HybridAction>[
+                ? <EzHybridAction>[
                     // End removing locales
-                    HybridAction(
+                    EzHybridAction(
                       label: l10n(config).ssRemoving,
                       icon: Icons.remove_done,
                       onPressed: () => setState(() => removing = !removing),
                     ),
                   ]
-                : <HybridAction>[
-                    if (local) ...<HybridAction>[
+                : <EzHybridAction>[
+                    if (local) ...<EzHybridAction>[
                       // Save all
-                      HybridAction(
+                      EzHybridAction(
                         label: l10n(config).ssSaveAll,
                         icon: Icons.save,
                         onPressed: () async => await ezNoTouch(config, () async {
@@ -355,9 +355,9 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       },
                     ),
 
-                    if (local) ...<HybridAction>[
+                    if (local) ...<EzHybridAction>[
                       // Start removing locales
-                      HybridAction(
+                      EzHybridAction(
                         label: l10n(config).ssRemoveLocale,
                         icon: Icons.group_remove_outlined,
                         onPressed: () => setState(() => removing = !removing),
@@ -365,7 +365,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
 
                       // Undo select
                       if (truth != null)
-                        HybridAction(
+                        EzHybridAction(
                           label: l10n(config).ssUndo,
                           icon: Icons.undo,
                           onPressed: () => setState(() => truth = null),
@@ -373,7 +373,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                     ],
 
                     // Settings
-                    HybridAction(
+                    EzHybridAction(
                       label: config.ezL10n.gSettings,
                       icon: Icons.settings,
                       onPressed: () => context.pushNamed(settingsScreenName),
@@ -386,7 +386,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
 
 //* Fancy actions *//
 
-class _AddEntryAction extends HybridAction {
+class _AddEntryAction extends EzHybridAction {
   final EzProvider config;
   final BuildContext context;
   final bool local;
@@ -846,7 +846,7 @@ class _AddCache {
   });
 }
 
-class _RemoveEntryAction extends HybridAction {
+class _RemoveEntryAction extends EzHybridAction {
   final EzProvider config;
   final BuildContext context;
   final bool local;
@@ -1070,7 +1070,7 @@ class _RemoveEntryAction extends HybridAction {
         );
 }
 
-class _AddLocaleAction extends HybridAction {
+class _AddLocaleAction extends EzHybridAction {
   final EzProvider config;
   final BuildContext context;
   final bool local;

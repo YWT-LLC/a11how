@@ -566,14 +566,14 @@ class _WorkScreenState extends State<WorkScreen> {
               ]),
             ),
           ),
-          actions: <HybridAction>[
-            HybridAction(
+          actions: <EzHybridAction>[
+            EzHybridAction(
               icon: saving ? Icons.timer : Icons.save,
               label: config.ezL10n.gSave,
               onPressed: () async =>
                   saving ? doNothing() : await ezNoTouch(config, () async => await save(config)),
             ),
-            HybridAction(
+            EzHybridAction(
               label: config.ezL10n.gSettings,
               icon: Icons.settings,
               onPressed: () => context.pushNamed(settingsScreenName),

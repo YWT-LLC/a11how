@@ -45,7 +45,7 @@ class ErrorScreen extends StatelessWidget {
             ]),
           ),
         ),
-        actions: <HybridAction>[],
+        actions: <EzHybridAction>[],
       ),
     );
   }

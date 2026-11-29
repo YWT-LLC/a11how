@@ -483,8 +483,8 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
           ),
         ),
         isHome: true,
-        actions: <HybridAction>[
-          HybridAction(
+        actions: <EzHybridAction>[
+          EzHybridAction(
             label: config.ezL10n.gSettings,
             icon: Icons.settings,
             onPressed: () => context.goNamed(settingsScreenName),
