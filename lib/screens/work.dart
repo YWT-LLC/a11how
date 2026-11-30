@@ -401,7 +401,7 @@ class _WorkScreenState extends State<WorkScreen> {
 
                     // Filter string
                     EzTextField(
-                      constraints: ezTextFieldConstraints(context, prop: 0.333),
+                      constraints: ezTextFieldConstraints(context, ratio: 0.333),
                       hintText: '...${l10n(config).gFilter}',
                       onChanged: (String entry) {
                         shownData = filterData(entry);

@@ -296,7 +296,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
             controller: urlController,
             textAlign: TextAlign.end,
             hintText: '${ywt.a11howGitHub}/tree/main/lib/l10n',
-            constraints: ezTextFieldConstraints(context, prop: 0.4),
+            constraints: ezTextFieldConstraints(context, ratio: 0.4),
             validator: (String? check) => validateUrl(config, check),
             onFieldSubmitted: (String url) async => await processUrl(config, url),
           ),
