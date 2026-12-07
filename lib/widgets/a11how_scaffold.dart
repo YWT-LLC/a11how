@@ -10,9 +10,9 @@ import 'package:open_ui/open_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class A11howScaffold extends StatelessWidget {
-  final EzCP config;
+  final EzProvider config;
   final Widget body;
-  final List<HybridAction> actions;
+  final List<EzHybridAction> actions;
   final List<Widget>? settingsFABs;
   final bool isHome;
 
@@ -39,48 +39,6 @@ class A11howScaffold extends StatelessWidget {
             ).height) +
         config.padding;
 
-    // Define custom functions //
-
-    Iterable<Widget> fabActions() =>
-        actions.where((HybridAction action) => action.onPressed != null).map((HybridAction action) {
-          final Widget core = Padding(
-            padding: EdgeInsets.only(top: config.spacing),
-            child: FloatingActionButton(
-              heroTag: '${action.label}_FAB',
-              onPressed: action.onPressed,
-              tooltip: action.label,
-              child: EzIcon(config, action.icon),
-            ),
-          );
-
-          return action.menuController == null
-              ? core
-              : MenuAnchor(
-                  controller: action.menuController!,
-                  menuChildren: action.menuChildren!,
-                  child: core,
-                );
-        });
-
-    List<Widget> toolbarActions() => actions.map((HybridAction action) {
-          final Widget core = Padding(
-              padding: EdgeInsets.symmetric(horizontal: config.spacing / 2),
-              child: EzTextIconButton(
-                config,
-                label: action.label,
-                icon: EzIcon(config, action.icon),
-                onPressed: action.onPressed,
-              ));
-
-          return action.menuController == null
-              ? core
-              : MenuAnchor(
-                  controller: action.menuController!,
-                  menuChildren: action.menuChildren!,
-                  child: core,
-                );
-        }).toList();
-
     // Return the build //
 
     return EzAdaptiveParent(
@@ -90,7 +48,7 @@ class A11howScaffold extends StatelessWidget {
         footer: null,
         fabs: <Widget>[
           updater(config),
-          ...fabActions(),
+          ...EzHybridAction.toFABs(config, actions),
           if (settingsFABs != null) ...settingsFABs!,
           ...config.backFABs(isHome: isHome, override: (!isHome && !isMobile())),
         ],
@@ -109,7 +67,7 @@ class A11howScaffold extends StatelessWidget {
               thumbVisibility: false,
               scrollDirection: Axis.horizontal,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: toolbarActions(),
+              children: EzHybridAction.toAppBar(config, actions).toList(),
             ),
           ),
         ),
@@ -125,9 +83,9 @@ class A11howScaffold extends StatelessWidget {
   }
 }
 
-EzUpdaterFAB updater(EzCP config) => EzUpdaterFAB(
+EzUpdaterFAB updater(EzProvider config) => EzUpdaterFAB(
       config,
-      appVersion: '1.1.1',
+      appVersion: '1.1.2',
       versionSource: 'https://raw.githubusercontent.com/YWT-LLC/a11how/refs/heads/main/APP_VERSION',
       gPlay: ywt.a11howGPlay,
       appStore: ywt.a11howAppStore,

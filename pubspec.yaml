@@ -1,6 +1,6 @@
 name: a11how
 description: "Localization management for .arb based projects."
-version: 1.1.1+5
+version: 1.1.2+6
 publish_to: 'none'
 repository: https://github.com/YWT-LLC/a11how
 
@@ -10,22 +10,20 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
 
   # Flutter (Google)
-  go_router: ^18.1.4
+  go_router: ^18.1.5
   http: ^1.6.0
   intl: ^0.20.3
   path: ^1.9.1
   path_provider: ^2.1.6
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   shared_preferences: ^2.5.6
 
   # Community
   after_layout: ^1.2.0
   archive: ^4.7.1
-  file_picker: ^13.4.0
+  file_picker: ^13.5.0
   file_saver: ^0.7.0
   provider: ^6.1.5+1
   url_launcher: ^6.3.3
@@ -37,7 +35,7 @@ dependencies:
     path: ../open_ui
 
 dev_dependencies:
-  dependency_validator: ^5.1.0
+  dependency_validator: ^5.1.1
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.8

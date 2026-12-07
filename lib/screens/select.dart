@@ -53,7 +53,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
   void hoverOption(ARBFile arb) => setState(
       () => (truth == null) ? truthPreview = arb.localeCode : comparePreview = arb.localeCode);
 
-  Future<void> chooseOption(EzCP config, ARBFile arb) async {
+  Future<void> chooseOption(EzProvider config, ARBFile arb) async {
     if (removing) {
       try {
         final File file = File(arb.path);
@@ -76,7 +76,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
     }
   }
 
-  Widget buildOptions(EzCP config) => Expanded(
+  Widget buildOptions(EzProvider config) => Expanded(
         child: wrap
             ? EzScrollView(
                 config,
@@ -157,8 +157,8 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
   // Return the build //
 
   @override
-  Widget build(BuildContext context) => Consumer<EzCP>(
-        builder: (_, EzCP config, __) {
+  Widget build(BuildContext context) => Consumer<EzProvider>(
+        builder: (_, EzProvider config, __) {
           final BoxConstraints filterConstraints = BoxConstraints.tightFor(
             width: ezTextSize(
               config,
@@ -295,20 +295,20 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
               ]),
             ),
             actions: removing
-                ? <HybridAction>[
+                ? <EzHybridAction>[
                     // End removing locales
-                    HybridAction(
+                    EzHybridAction(
                       label: l10n(config).ssRemoving,
-                      icon: Icons.remove_done,
+                      icon: EzIcon(config, Icons.remove_done),
                       onPressed: () => setState(() => removing = !removing),
                     ),
                   ]
-                : <HybridAction>[
-                    if (local) ...<HybridAction>[
+                : <EzHybridAction>[
+                    if (local) ...<EzHybridAction>[
                       // Save all
-                      HybridAction(
+                      EzHybridAction(
                         label: l10n(config).ssSaveAll,
-                        icon: Icons.save,
+                        icon: EzIcon(config, Icons.save),
                         onPressed: () async => await ezNoTouch(config, () async {
                           for (final ARBFile arb in files) {
                             await writeSortedJson(config, file: File(arb.path), arb: arb);
@@ -355,27 +355,27 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       },
                     ),
 
-                    if (local) ...<HybridAction>[
+                    if (local) ...<EzHybridAction>[
                       // Start removing locales
-                      HybridAction(
+                      EzHybridAction(
                         label: l10n(config).ssRemoveLocale,
-                        icon: Icons.group_remove_outlined,
+                        icon: EzIcon(config, Icons.group_remove_outlined),
                         onPressed: () => setState(() => removing = !removing),
                       ),
 
                       // Undo select
                       if (truth != null)
-                        HybridAction(
+                        EzHybridAction(
                           label: l10n(config).ssUndo,
-                          icon: Icons.undo,
+                          icon: EzIcon(config, Icons.undo),
                           onPressed: () => setState(() => truth = null),
                         ),
                     ],
 
                     // Settings
-                    HybridAction(
+                    EzHybridAction(
                       label: config.ezL10n.gSettings,
-                      icon: Icons.settings,
+                      icon: EzIcon(config, Icons.settings),
                       onPressed: () => context.pushNamed(settingsScreenName),
                     ),
                   ],
@@ -386,8 +386,8 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
 
 //* Fancy actions *//
 
-class _AddEntryAction extends HybridAction {
-  final EzCP config;
+class _AddEntryAction extends EzHybridAction {
+  final EzProvider config;
   final BuildContext context;
   final bool local;
   final List<ARBFile> files;
@@ -403,7 +403,7 @@ class _AddEntryAction extends HybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssAddEntries,
-          icon: Icons.playlist_add_outlined,
+          icon: EzIcon(config, Icons.playlist_add_outlined),
           onPressed: () async {
             // Define (modal) build data //
 
@@ -846,8 +846,8 @@ class _AddCache {
   });
 }
 
-class _RemoveEntryAction extends HybridAction {
-  final EzCP config;
+class _RemoveEntryAction extends EzHybridAction {
+  final EzProvider config;
   final BuildContext context;
   final bool local;
   final List<ARBFile> files;
@@ -863,7 +863,7 @@ class _RemoveEntryAction extends HybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssRemoveEntry,
-          icon: Icons.playlist_remove_outlined,
+          icon: EzIcon(config, Icons.playlist_remove_outlined),
           onPressed: () async {
             // Define (modal) build data //
 
@@ -873,8 +873,8 @@ class _RemoveEntryAction extends HybridAction {
             String filterString = '';
             final MenuController filterMC = MenuController();
 
-            bool caseSensitive = EzCM.get(removeCaseSensitiveKey) ?? false;
-            FilterType filterType = FTypeCon.safeLookup(EzCM.get(removeFilterTypeKey));
+            bool caseSensitive = EzManager.get(removeCaseSensitiveKey) ?? false;
+            FilterType filterType = FTypeCon.safeLookup(EzManager.get(removeFilterTypeKey));
 
             // Define custom functions //
 
@@ -1070,8 +1070,8 @@ class _RemoveEntryAction extends HybridAction {
         );
 }
 
-class _AddLocaleAction extends HybridAction {
-  final EzCP config;
+class _AddLocaleAction extends EzHybridAction {
+  final EzProvider config;
   final BuildContext context;
   final bool local;
   final List<ARBFile> files;
@@ -1089,7 +1089,7 @@ class _AddLocaleAction extends HybridAction {
     required this.setState,
   }) : super(
           label: l10n(config).ssAddLocale,
-          icon: Icons.group_add_outlined,
+          icon: EzIcon(config, Icons.group_add_outlined),
           onPressed: () async {
             // Define (modal) build data //
 

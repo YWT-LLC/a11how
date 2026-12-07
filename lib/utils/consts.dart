@@ -7,7 +7,7 @@ import '../utils/export.dart';
 
 import 'package:open_ui/open_ui.dart';
 
-//* App config *//
+// Setup //
 
 /// a11how
 const String appName = 'a11how';
@@ -26,32 +26,7 @@ const String workCaseSensitiveKey = 'workCaseSensitive';
 const String workFilterTargetKey = 'workFilterTarget';
 const String workFilterTypeKey = 'workFilterType';
 
-final Map<String, Object> a11HowMobile = <String, Object>{
-  ...ywtMobileConfig,
-  developingKey: false,
-  recentDirsKey: <String>[],
-  recentUrlsKey: <String>[],
-  removeCaseSensitiveKey: false,
-  removeFilterTypeKey: FilterType.contains.value,
-  workCaseSensitiveKey: false,
-  workFilterTargetKey: FilterTarget.compare.value,
-  workFilterTypeKey: FilterType.contains.value,
-};
-
-final Map<String, Object> a11HowDesktop = <String, Object>{
-  ...ywtDesktopConfig,
-  developingKey: false,
-  recentDirsKey: <String>[],
-  recentUrlsKey: <String>[],
-  removeCaseSensitiveKey: false,
-  removeFilterTypeKey: FilterType.contains.value,
-  workCaseSensitiveKey: false,
-  workFilterTargetKey: FilterTarget.compare.value,
-  workFilterTypeKey: FilterType.contains.value,
-};
-
-const Map<String, Type> allA11howKeys = <String, Type>{
-  ...allEZConfigKeys,
+const Map<String, Type> uniquePairs = <String, Type>{
   developingKey: bool,
   recentDirsKey: List<String>,
   recentUrlsKey: List<String>,
@@ -62,24 +37,32 @@ const Map<String, Type> allA11howKeys = <String, Type>{
   workFilterTypeKey: String,
 };
 
-const Set<String> uniqueKeys = <String>{
-  developingKey,
-  recentDirsKey,
-  recentUrlsKey,
-  removeCaseSensitiveKey,
-  removeFilterTypeKey,
-  workCaseSensitiveKey,
-  workFilterTargetKey,
-  workFilterTypeKey,
+const Map<String, Type> neverResetPairs = uniquePairs;
+
+const Map<String, Type> allA11howPairs = <String, Type>{
+  ...allEzConfigPairs,
+  ...uniquePairs,
 };
 
-const Set<String> neverResetKeys = <String>{
-  developingKey,
-  recentDirsKey,
-  recentUrlsKey,
-  removeCaseSensitiveKey,
-  removeFilterTypeKey,
-  workCaseSensitiveKey,
-  workFilterTargetKey,
-  workFilterTypeKey,
+// Runtime //
+
+final Map<String, Object> uniqueDefaults = <String, Object>{
+  developingKey: false,
+  recentDirsKey: <String>[],
+  recentUrlsKey: <String>[],
+  removeCaseSensitiveKey: false,
+  removeFilterTypeKey: FilterType.contains.value,
+  workCaseSensitiveKey: false,
+  workFilterTargetKey: FilterTarget.compare.value,
+  workFilterTypeKey: FilterType.contains.value,
+};
+
+final Map<String, Object> a11HowMobile = <String, Object>{
+  ...ywtMobileConfig,
+  ...uniqueDefaults,
+};
+
+final Map<String, Object> a11HowDesktop = <String, Object>{
+  ...ywtDesktopConfig,
+  ...uniqueDefaults,
 };
