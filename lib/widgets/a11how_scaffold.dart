@@ -85,7 +85,7 @@ class A11howScaffold extends StatelessWidget {
 
 EzUpdaterFAB updater(EzProvider config) => EzUpdaterFAB(
       config,
-      appVersion: '1.1.1',
+      appVersion: '1.1.2',
       versionSource: 'https://raw.githubusercontent.com/YWT-LLC/a11how/refs/heads/main/APP_VERSION',
       gPlay: ywt.a11howGPlay,
       appStore: ywt.a11howAppStore,

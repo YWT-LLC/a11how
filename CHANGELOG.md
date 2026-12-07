@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.2] - 2026-12-07
+### Updated
+- Open UI
+
 ## [1.1.1] - 2026-11-17
 ### Updated
 - Open UI
