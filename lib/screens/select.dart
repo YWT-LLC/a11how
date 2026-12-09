@@ -103,7 +103,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                                       color: config.outline,
                                     ),
                                   ),
-                                  onPressed: () async => await chooseOption(config, arb),
+                                  onPressed: () => chooseOption(config, arb),
                                 ),
                               ),
                             ))
@@ -124,7 +124,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                               text: (arb.localeCode == truth?.localeCode)
                                   ? l10n(config).ssSelf
                                   : arb.localeCode,
-                              onPressed: () async => await chooseOption(config, arb),
+                              onPressed: () => chooseOption(config, arb),
                             ),
                           ),
                         ))
@@ -309,7 +309,7 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                       EzHybridAction(
                         label: l10n(config).ssSaveAll,
                         icon: EzIcon(config, Icons.save),
-                        onPressed: () async => await ezNoTouch(config, () async {
+                        onPressed: () => ezNoTouch(config, () async {
                           for (final ARBFile arb in files) {
                             await writeSortedJson(config, file: File(arb.path), arb: arb);
                           }
@@ -501,7 +501,7 @@ class _AddEntryAction extends EzHybridAction {
                                 icon: EzIcon(config, Icons.save),
                                 onPressed: completed.isEmpty
                                     ? null
-                                    : () async => await ezNoTouch(config, () async {
+                                    : () => ezNoTouch(config, () async {
                                           for (final _AddCache cache in completed) {
                                             cache.file.entries.addAll(cache.entries);
                                             await writeSortedJson(
@@ -917,7 +917,7 @@ class _RemoveEntryAction extends EzHybridAction {
                         icon: EzIcon(config, Icons.save),
                         onPressed: choppingBlock.isEmpty
                             ? null
-                            : () async => await ezNoTouch(config, () async {
+                            : () => ezNoTouch(config, () async {
                                   for (final ARBFile arb in files) {
                                     arb.entries.removeWhere(
                                         (String key, _) => choppingBlock.contains(key));

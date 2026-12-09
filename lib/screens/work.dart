@@ -571,7 +571,7 @@ class _WorkScreenState extends State<WorkScreen> {
               icon: EzIcon(config, saving ? Icons.timer : Icons.save),
               label: config.ezL10n.gSave,
               onPressed: () async =>
-                  saving ? doNothing() : await ezNoTouch(config, () async => await save(config)),
+                  saving ? doNothing() : await ezNoTouch(config, () => save(config)),
             ),
             EzHybridAction(
               label: config.ezL10n.gSettings,

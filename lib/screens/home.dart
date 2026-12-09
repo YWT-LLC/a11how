@@ -289,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
           config,
           label: l10n(config).hsOpenDir,
           icon: EzIcon(config, Icons.folder_open),
-          onPressed: () async => await processPath(config, null),
+          onPressed: () => processPath(config, null),
         )
       : EzCol(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
           EzTextField(
@@ -307,7 +307,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
               label: l10n(config).hsOpenGit,
               textAlign: TextAlign.end,
               icon: EzIcon(config, Icons.folder_open),
-              onPressed: () async => await processUrl(config, null),
+              onPressed: () => processUrl(config, null),
             ),
             EzToolTipper(
               config,
