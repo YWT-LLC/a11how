@@ -288,7 +288,8 @@ class _WorkScreenState extends State<WorkScreen> {
           config,
           body: InputDecorationTheme(
             filled: false,
-            contentPadding: EzInsets.wrap(config.marginVal),
+            isDense: true,
+            contentPadding: EdgeInsets.all(config.marginVal),
             fillColor: config.surfaceFill.asColor,
             prefixIconColor: config.primaryFill.asColor,
             iconColor: config.primaryFill.asColor,
