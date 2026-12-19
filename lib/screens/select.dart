@@ -83,28 +83,26 @@ class _SelectScreenState extends State<SelectScreen> with AfterLayoutMixin<Selec
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: widthOf(context) * 0.8),
                   child: EzWrap(
+                    config,
                     children: files
                         .where((ARBFile arb) =>
                             filter.isEmpty ? true : arb.localeCode.contains(filter))
-                        .map((ARBFile arb) => ezWrap(
-                              config,
-                              child: MouseRegion(
-                                onHover: (_) => hoverOption(arb),
-                                child: EzElevatedIconButton(
-                                  config,
-                                  label: (arb.localeCode == truth?.localeCode)
-                                      ? l10n(config).ssSelf
-                                      : arb.localeCode,
-                                  icon: Text(
-                                    local
-                                        ? arb.entries.length.toString()
-                                        : ezLocaleName(ezLocale(arb.localeCode), context),
-                                    style: config.labelStyle?.copyWith(
-                                      color: config.outline,
-                                    ),
+                        .map((ARBFile arb) => MouseRegion(
+                              onHover: (_) => hoverOption(arb),
+                              child: EzElevatedIconButton(
+                                config,
+                                label: (arb.localeCode == truth?.localeCode)
+                                    ? l10n(config).ssSelf
+                                    : arb.localeCode,
+                                icon: Text(
+                                  local
+                                      ? arb.entries.length.toString()
+                                      : ezLocaleName(ezLocale(arb.localeCode), context),
+                                  style: config.labelStyle?.copyWith(
+                                    color: config.outline,
                                   ),
-                                  onPressed: () => chooseOption(config, arb),
                                 ),
+                                onPressed: () => chooseOption(config, arb),
                               ),
                             ))
                         .toList(),
@@ -585,41 +583,39 @@ class _AddEntryAction extends EzHybridAction {
                                 ),
                                 config.spacer,
                                 EzWrap(
+                                  config,
                                   children: files
                                       .where((ARBFile arb) => completed.isEmpty
                                           ? true
                                           : !completed
                                               .map((_AddCache cache) => cache.file)
                                               .contains(arb))
-                                      .map((ARBFile arb) => ezWrap(
+                                      .map((ARBFile arb) => EzElevatedIconButton(
                                             config,
-                                            child: EzElevatedIconButton(
-                                              config,
-                                              label: arb.localeCode,
-                                              icon: Text(
-                                                arb.entries.length.toString(),
-                                                style: config.labelStyle?.copyWith(
-                                                  color: config.outline,
-                                                ),
+                                            label: arb.localeCode,
+                                            icon: Text(
+                                              arb.entries.length.toString(),
+                                              style: config.labelStyle?.copyWith(
+                                                color: config.outline,
                                               ),
-                                              onPressed: () => setModal(() => adding = arb),
-                                              onLongPress: () {
-                                                final _AddCache toAdd = _AddCache(
-                                                  file: arb,
-                                                  entries: <String, dynamic>{},
-                                                );
-                                                if (completed.isEmpty) previewTruth = toAdd;
-                                                if (previewCompare == toAdd.file) {
-                                                  previewCompare = files
-                                                      .where((ARBFile arb) => !completed
-                                                          .map((_AddCache cache) => cache.file)
-                                                          .contains(arb))
-                                                      .firstOrNull;
-                                                }
-                                                completed.add(toAdd);
-                                                setModal(() {});
-                                              },
                                             ),
+                                            onPressed: () => setModal(() => adding = arb),
+                                            onLongPress: () {
+                                              final _AddCache toAdd = _AddCache(
+                                                file: arb,
+                                                entries: <String, dynamic>{},
+                                              );
+                                              if (completed.isEmpty) previewTruth = toAdd;
+                                              if (previewCompare == toAdd.file) {
+                                                previewCompare = files
+                                                    .where((ARBFile arb) => !completed
+                                                        .map((_AddCache cache) => cache.file)
+                                                        .contains(arb))
+                                                    .firstOrNull;
+                                              }
+                                              completed.add(toAdd);
+                                              setModal(() {});
+                                            },
                                           ))
                                       .toList(),
                                 ),
@@ -636,26 +632,24 @@ class _AddEntryAction extends EzHybridAction {
                                     height: config.spacing * 2,
                                   ),
                                   EzWrap(
+                                    config,
                                     children: completed
-                                        .map((_AddCache cache) => ezWrap(
+                                        .map((_AddCache cache) => EzElevatedIconButton(
                                               config,
-                                              child: EzElevatedIconButton(
-                                                config,
-                                                fauxDisabled: true,
-                                                label: cache.file.localeCode,
-                                                icon: Text(
-                                                  (cache.file.entries.length + cache.entries.length)
-                                                      .toString(),
-                                                  style: config.labelStyle?.copyWith(
-                                                    color: config.outline,
-                                                  ),
+                                              fauxDisabled: true,
+                                              label: cache.file.localeCode,
+                                              icon: Text(
+                                                (cache.file.entries.length + cache.entries.length)
+                                                    .toString(),
+                                                style: config.labelStyle?.copyWith(
+                                                  color: config.outline,
                                                 ),
-                                                onPressed: doNothing,
-                                                onLongPress: () {
-                                                  completed.remove(cache);
-                                                  setModal(() {});
-                                                },
                                               ),
+                                              onPressed: doNothing,
+                                              onLongPress: () {
+                                                completed.remove(cache);
+                                                setModal(() {});
+                                              },
                                             ))
                                         .toList(),
                                   ),
@@ -942,14 +936,12 @@ class _RemoveEntryAction extends EzHybridAction {
                                   style: config.titleStyle,
                                 ),
                                 EzWrap(
+                                  config,
                                   children: files
-                                      .map((ARBFile arb) => ezWrap(
+                                      .map((ARBFile arb) => EzElevatedButton(
                                             config,
-                                            child: EzElevatedButton(
-                                              config,
-                                              text: arb.localeCode,
-                                              onPressed: () => setModal(() => keySource = arb),
-                                            ),
+                                            text: arb.localeCode,
+                                            onPressed: () => setModal(() => keySource = arb),
                                           ))
                                       .toList(),
                                 ),
@@ -969,19 +961,17 @@ class _RemoveEntryAction extends EzHybridAction {
                                 choppingBlock.isEmpty
                                     ? config.margin
                                     : EzWrap(
+                                        config,
                                         children: choppingBlock
-                                            .map((String key) => ezWrap(
+                                            .map((String key) => EzTextButton(
                                                   config,
-                                                  child: EzTextButton(
-                                                    config,
-                                                    key: ValueKey<String>(key),
-                                                    text: key,
-                                                    onPressed: doNothing,
-                                                    onLongPress: () {
-                                                      choppingBlock.remove(key);
-                                                      setModal(() {});
-                                                    },
-                                                  ),
+                                                  key: ValueKey<String>(key),
+                                                  text: key,
+                                                  onPressed: doNothing,
+                                                  onLongPress: () {
+                                                    choppingBlock.remove(key);
+                                                    setModal(() {});
+                                                  },
                                                 ))
                                             .toList(),
                                       ),
@@ -1038,21 +1028,19 @@ class _RemoveEntryAction extends EzHybridAction {
                                     config,
                                     mainAxisSize: MainAxisSize.max,
                                     child: EzWrap(
+                                      config,
                                       children: keySource!.entries.keys
                                           .where((String key) =>
                                               !key.contains('@@locale') && checkFilter(key))
-                                          .map((String key) => ezWrap(
+                                          .map((String key) => EzTextIconButton(
                                                 config,
-                                                child: EzTextIconButton(
-                                                  config,
-                                                  key: ValueKey<String>(key),
-                                                  label: key,
-                                                  icon: EzIcon(config, Icons.remove),
-                                                  onPressed: () {
-                                                    choppingBlock.add(key);
-                                                    setModal(() {});
-                                                  },
-                                                ),
+                                                key: ValueKey<String>(key),
+                                                label: key,
+                                                icon: EzIcon(config, Icons.remove),
+                                                onPressed: () {
+                                                  choppingBlock.add(key);
+                                                  setModal(() {});
+                                                },
                                               ))
                                           .toList(),
                                     ),
